@@ -1,0 +1,5 @@
+# the app is the static files and api/; everything else stays in the repo only
+tools
+tests
+docs
+README.md
