@@ -17,7 +17,7 @@ The mountains and buildings in these pictures are real. The camera picture in th
 - **Names mountains, islands, towns and buildings**, up to about 200 km away.
 - **Knows what's really in view.** A mountain behind another mountain only gets a dashed label. The same goes for buildings behind buildings.
 - **Lines itself up.** The compass in a phone is often 10 to 20 degrees off. The edge of the sky is known exactly, so the names move until that line fits the camera picture. If that doesn't work, drag them onto the real thing with one finger.
-- **Looks from anywhere.** Without the camera the view is drawn. Look from a famous viewpoint, from any address, or from the top of whatever you see.
+- **Looks from anywhere.** For places where you aren't, the view is drawn from the real hills and buildings. Look from a famous viewpoint, over the roofs of any place you search, or from the top of whatever you see.
 - **Tells you more.** Tap a building for its floors, its year, a short text from Wikipedia, and the shops and offices inside.
 - **Takes pictures** with the names in them.
 - **Works without internet** in every place you've looked at before.
@@ -28,7 +28,9 @@ There is no account, no tracking and no API key.
 
 1. Open https://burnware-three.vercel.app/landmarks/ in Safari on an iPhone, or in Chrome on an Android phone.
 2. On an iPhone, tap **Share**, then **Add to Home Screen**. In Chrome, tap the **⋮** menu, then **Add to Home screen**.
-3. Open it from the home screen, tap **Point at the view**, and allow motion, location and the camera.
+3. Open it from the home screen, tap **Open the camera**, and allow motion, location and the camera.
+
+If your phone doesn't give the location, the app shows you how to turn it on. You can also type where you are and still use the camera.
 
 On a tower or a high floor, tell it how high up you are: tap the gear, then **+**. From up there you see much more.
 
@@ -44,7 +46,7 @@ cd landmark-finder
 node tests/serve.mjs
 ```
 
-Then open http://localhost:8794/ in your browser. This version has a small made-up world and needs no internet: tap **Look from somewhere else** and type Testville. For the real world, start it with `node tests/serve.mjs real`.
+Then open http://localhost:8794/ in your browser. This version has a small made-up world and needs no internet: tap **Look from another place** and type Testville. For the real world, start it with `node tests/serve.mjs real`.
 
 ## Put your own copy online
 
