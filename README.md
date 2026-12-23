@@ -17,6 +17,7 @@ The mountains and buildings in these pictures are real. The camera picture in th
 - **Names mountains, islands, towns and buildings**, up to about 200 km away.
 - **Knows what's really in view.** A mountain behind another mountain only gets a dashed label. The same goes for buildings behind buildings.
 - **Lines itself up.** The compass in a phone is often 10 to 20 degrees off. The edge of the sky is known exactly, so the names move until that line fits the camera picture. If that doesn't work, drag them onto the real thing with one finger.
+- **Finds your exact spot in a street.** There the location is some metres off, and that's enough to put a name on the wrong house. Turn around once, slowly, and the roofs tell where you stand.
 - **Looks from anywhere.** For places where you aren't, the view is drawn from the real hills and buildings. Look from a famous viewpoint, over the roofs of any place you search, or from the top of whatever you see.
 - **Tells you more.** Tap a building for its floors, its year, a short text from Wikipedia, and the shops and offices inside.
 - **Takes pictures** with the names in them.
@@ -61,6 +62,8 @@ Any other host with https will do as well, for example GitHub Pages. Without the
 **What hides what** (`js/see.js`). The view is cut into 3,600 slices of 0.1 degrees. Every building goes in from near to far, and out comes one ranked list of everything with a name.
 
 **Lining up** (`js/match.js`, `js/eye.js`). It looks for the edge of the sky in the camera picture and moves the names until the known edge fits. In 320 tries with made-up pictures (real terrain, clouds, haze, noise, a compass that was up to 25 degrees off) it found the right direction 146 times, usually within 0.5 degrees and after 2 to 3 seconds. It said nothing 167 times and was wrong 7 times, 5 of them in one spot where the picture didn't match the map. With real cameras it hasn't been measured yet.
+
+**The exact spot in a street** (`js/street.js`). The pictures you take while turning are put together to one round picture. Hundreds of spots and directions around your location are tried, and the best one is where the roofs on the map meet the sky just like in the picture. What the sky looks like is learned from the pictures themselves. Many heights on the map are only guesses, so every house may turn out higher or lower. In 40 made-up streets with wires, trees and clouds, a location about 9 m off, a compass up to 28 degrees off and 6 of 10 heights only guessed, it was sure after one turn in 116 of 120 tries, and right in 115 of them: usually within 1 m and 1 degree. Before the turn 25 % of the names sat on the right house, afterwards 85 %. At night it was sure in 80 of 96 tries and right in 78. A real street is still to come.
 
 **Data** (`js/files.js`, `js/boil.js`, `js/load.js`, `api/land.mjs`). The public files are big: pictures full of heights, map pieces, a file with the world's buildings. The function on the server boils them down to the little that's needed. It's made of the same code the phone has, so the phone can also do it alone.
 
